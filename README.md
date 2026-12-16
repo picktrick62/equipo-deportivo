@@ -18,4 +18,4 @@ Aplicación web de e-commerce construida con React y Vite. Esta entrega establec
 
 1. Clona el repositorio:
    ```bash
-   git clone [https://github.com/picktrick62/equipo-deportivo.git](https://github.com/picktrick62/equipo-deportivo.git)
+   git clone [https://github.com/picktrick62/equipo-deportivo.git]
