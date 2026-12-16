@@ -1,7 +1,8 @@
 function Header() {
   return (
     <header>
-      <h1>Nombre de tu E-commerce</h1>
+      <h1>Equipo deportivo 🏋️‍♂️</h1>
+      <p>Tu nueva tienda para tu entrenamiento y bienestar en un solo lugar.</p>
     </header>
   );
 }
