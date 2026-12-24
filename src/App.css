@@ -1,4 +1,3 @@
-/* ---------- Layout ---------- */
 .app {
   min-height: 100vh;
   display: flex;
@@ -13,7 +12,6 @@
   padding: 2.5rem 1.5rem 3.5rem;
 }
 
-/* ---------- Navbar ---------- */
 .navbar {
   position: sticky;
   top: 0;
@@ -75,7 +73,6 @@
   transform: translateY(-1px);
 }
 
-/* ---------- CartWidget ---------- */
 .cart-widget {
   position: relative;
   display: inline-flex;
@@ -129,7 +126,6 @@
   to { transform: scale(1); }
 }
 
-/* ---------- ItemListContainer ---------- */
 .item-list-container {
   display: flex;
   flex-direction: column;
@@ -164,7 +160,6 @@
   margin-top: 1rem;
 }
 
-/* ---------- Grilla de productos ---------- */
 .item-list-grid {
   list-style: none;
   display: grid;
@@ -176,7 +171,6 @@
   display: flex;
 }
 
-/* ---------- ItemCard ---------- */
 .item-card {
   width: 100%;
   background: var(--color-surface);
@@ -303,7 +297,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- Gradientes por categoría ---------- */
 .item-card[data-categoria="Fuerza"] .item-card-image {
   background: linear-gradient(135deg, #fef2f2, #fee2e2);
 }
@@ -324,7 +317,6 @@
   background: linear-gradient(135deg, #f5f3ff, #ede9fe);
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 700px) {
   .navbar {
     flex-wrap: wrap;

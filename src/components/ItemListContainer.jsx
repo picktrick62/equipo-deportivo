@@ -1,3 +1,9 @@
+import useState from 'react';
+
+const [items, setItems] = useState([]);
+const [loading, setLoading] = useState(true);
+
+
 const productos = [
   { id: 1, nombre: 'Mancuernas ajustables 10 kg', precio: 45, categoria: 'Fuerza', emoji: '🏋️', stock: 8 },
   { id: 2, nombre: 'Colchoneta yoga premium', precio: 25, categoria: 'Yoga', emoji: '🧘', stock: 15 },
