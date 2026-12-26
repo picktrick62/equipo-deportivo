@@ -1,59 +1,80 @@
-import useState from 'react';
-
-const [items, setItems] = useState([]);
-const [loading, setLoading] = useState(true);
-
-
-const productos = [
-  { id: 1, nombre: 'Mancuernas ajustables 10 kg', precio: 45, categoria: 'Fuerza', emoji: '🏋️', stock: 8 },
-  { id: 2, nombre: 'Colchoneta yoga premium', precio: 25, categoria: 'Yoga', emoji: '🧘', stock: 15 },
-  { id: 3, nombre: 'Cuerda para saltar speed', precio: 12, categoria: 'Cardio', emoji: '🪢', stock: 20 },
-  { id: 4, nombre: 'Balón de fútbol profesional', precio: 30, categoria: 'Deportes', emoji: '⚽', stock: 10 },
-  { id: 5, nombre: 'Banda elástica de resistencia', precio: 8, categoria: 'Accesorios', emoji: '🎯', stock: 30 },
-  { id: 6, nombre: 'Botella térmica 1 L', precio: 15, categoria: 'Accesorios', emoji: '🥤', stock: 25 },
-  { id: 7, nombre: 'Guantes de boxeo', precio: 35, categoria: 'Fuerza', emoji: '🥊', stock: 6 },
-  { id: 8, nombre: 'Mat yoga antideslizante', precio: 22, categoria: 'Yoga', emoji: '🧘‍♀️', stock: 12 },
-];
+import { useState, useEffect } from 'react';
 
 function ItemListContainer({ greeting }) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    console.log('useEffect ejecutado en ItemListContainer');
+
+    const itemStock = [
+      { id: 1, nombre: 'Mancuernas ajustables 10 kg', precio: 45, categoria: 'Fuerza', emoji: '🏋️', stock: 0 },
+      { id: 2, nombre: 'Colchoneta yoga premium', precio: 25, categoria: 'Yoga', emoji: '🧘', stock: 15 },
+      { id: 3, nombre: 'Cuerda para saltar speed', precio: 12, categoria: 'Cardio', emoji: '🪢', stock: 20 },
+      { id: 4, nombre: 'Balón de fútbol profesional', precio: 30, categoria: 'Deportes', emoji: '⚽', stock: 10 },
+      { id: 5, nombre: 'Banda elástica de resistencia', precio: 8, categoria: 'Accesorios', emoji: '🎯', stock: 30 },
+      { id: 6, nombre: 'Botella térmica 1 L', precio: 15, categoria: 'Accesorios', emoji: '🥤', stock: 25 },
+      { id: 7, nombre: 'Guantes de boxeo', precio: 35, categoria: 'Fuerza', emoji: '🥊', stock: 6 },
+      { id: 8, nombre: 'Tapete yoga antideslizante', precio: 22, categoria: 'Yoga', emoji: '🧘‍♀️', stock: 12 },
+    ];
+
+    const delay = setTimeout(() => {
+      setItems(itemStock);
+      setLoading(false);
+    }, 2000);
+
+    return() => clearTimeout(delay);
+
+    /*  
+      Se usa un array vacío [] porque el efecto solo debe ejecutarse tras el renderizado inicial del componente.
+      Si se omitiera, el efecto correría tras cada renderizado, reprogramando el temporizador en cada renderizado.
+    */
+
+  }, []);
+
+  if (loading) {
+    return <p className="item-list-loading">Cargando productos...</p>;
+  }
+
   return (
     <section className="item-list-container">
       <header className="item-list-header">
         <h2 className="item-list-greeting">{greeting}</h2>
         <p className="item-list-subtitle">
-          {productos.length} productos disponibles · Explorá nuestra selección
+          {items.length} productos disponibles · Explora nuestra selección
         </p>
       </header>
 
       <ul className="item-list-grid">
-        {productos.map((producto) => (
+        {items.map((item) => (
           <li
-            key={producto.id}
+            key={item.id}
             className="item-card"
-            data-categoria={producto.categoria}
+            data-categoria={item.categoria}
           >
             <div className="item-card-image">
               <span
                 className="item-card-emoji"
                 role="img"
-                aria-label={producto.nombre}
+                aria-label={item.nombre}
               >
-                {producto.emoji}
+                {item.emoji}
               </span>
-              <span className="item-card-category">{producto.categoria}</span>
+              <span className="item-card-category">{item.categoria}</span>
             </div>
 
             <div className="item-card-body">
-              <h3 className="item-card-name">{producto.nombre}</h3>
+              <h3 className="item-card-name">{item.nombre}</h3>
               <p className="item-card-stock">
-                {producto.stock > 0 ? `${producto.stock} disponibles` : 'Sin stock'}
+                {item.stock > 0 ? `${item.stock} disponibles` : 'Sin stock'}
               </p>
               <div className="item-card-footer">
-                <span className="item-card-price">${producto.precio}</span>
+                <span className="item-card-price">${item.precio}</span>
+                
                 <button
                   type="button"
                   className="item-card-btn"
-                  disabled={producto.stock === 0}
+                  disabled={item.stock === 0}
                 >
                   Agregar
                 </button>
