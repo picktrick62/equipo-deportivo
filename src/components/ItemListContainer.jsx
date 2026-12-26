@@ -1,10 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 function ItemListContainer({ greeting }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const efectoEjecutado = useRef(false);
 
   useEffect(() => {
+    if (efectoEjecutado.current) 
+      return;
+    
+    efectoEjecutado.current = true;
     console.log('useEffect ejecutado en ItemListContainer');
 
     const itemStock = [
